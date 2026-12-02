@@ -43,22 +43,19 @@ figure { margin: 0; }
 .page > * { position: absolute; }
 
 /* ---------- hero ---------- */
-/* 1920보다 넓은 화면: 배경 가장자리 색을 좌우로 이어 붙임 */
-.page::before,
-.page::after {
-  content: ""; position: absolute; top: 0; width: 3000px; height: 1080px;
-  background-repeat: repeat-x; background-size: 1px 1080px;
-}
-.page::before { left: -3000px; background-image: url("../assets/hero-edge-l.png"); }
-.page::after  { left: 1920px;  background-image: url("../assets/hero-edge-r.png"); }
+/* Figma: 배경(Free iPhone 17 Pro)과 dim 은 2168×1080, 오른쪽 끝이 폰 이미지와 같은 1920에 맞춰짐(x-248).
+   1920보다 넓은 화면에서는 창 양끝까지 넓혀(--gut) 가장자리 이음선 없이 채운다 */
+.hero-bg,
+.hero-dim { left: calc(-248px - var(--gut, 0px)); top: 0; width: calc(2168px + 2 * var(--gut, 0px)); height: 1080px; }
+.hero-bg { overflow: hidden; }
+.hero-bg img { width: 100%; height: 1080px; object-fit: cover; }
+.hero-dim { background: rgba(81, 72, 52, .6); }
 
-.hero-bg { left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
-.hero-bg img { width: 1920px; height: 1080px; object-fit: cover; }
-.hero-dim { left: 0; top: 0; width: 1920px; height: 1080px; background: rgba(81, 72, 52, .6); }
-
-/* Figma: image 1208089658 — x403 y-140, 1517×1380. 히어로(1080) 아래 흰 영역까지 내려옴 */
-.hero-phones { left: 403px; top: -140px; width: 1517px; height: 1380px; }
-.hero-phones img { width: 1517px; height: 1380px; object-fit: cover; }
+/* Figma: image 1208089658 (2302:35547) — 1713×1380, 오른쪽 끝을 1920에 맞춤(x207, y-140).
+   원본(1920×1551)을 자르지 않고 그대로 축소해 폰이 잘리지 않는다.
+   1920보다 넓은 화면에서는 이 이미지만 창 오른쪽 끝에 붙인다 (--gut = 좌우 여백, js/main.js) */
+.hero-phones { left: calc(207px + var(--gut, 0px)); top: -140px; width: 1713px; height: 1380px; }
+.hero-phones img { width: 1713px; height: 1380px; object-fit: cover; }
 
 .logo { left: 50px; top: 55px; width: 61px; height: 42px; }
 .logo img { width: 61px; height: 42px; }

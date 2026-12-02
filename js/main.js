@@ -12,6 +12,9 @@
   function fit() {
     var s = Math.min(1, window.innerWidth / BASE_W);
     root.style.setProperty('--s', s.toFixed(5));
+    /* 1920보다 넓을 때 가운데 정렬된 스테이지 바깥 한쪽 여백 (히어로 폰 이미지 우측 정렬용) */
+    var gut = Math.max(0, (root.clientWidth - BASE_W) / 2);
+    root.style.setProperty('--gut', gut.toFixed(1) + 'px');
   }
   fit();
   window.addEventListener('resize', fit, { passive: true });
