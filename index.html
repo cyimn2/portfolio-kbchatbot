@@ -9,6 +9,21 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
+  <style id="pw-back-style">
+    /* 목록으로 가기 — Figma 2324:37549 (포트폴리오 공통) */
+    .pw-back {
+      position: fixed; right: 50px; bottom: 57px; z-index: 9999;
+      width: 48px; height: 48px; border-radius: 100px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+      filter: drop-shadow(64px 41px 15px rgba(0,0,0,.01)) drop-shadow(36px 23px 12.5px rgba(0,0,0,.05)) drop-shadow(16px 10px 9.5px rgba(0,0,0,.09)) drop-shadow(4px 3px 5px rgba(0,0,0,.1));
+      transition: transform .25s ease;
+    }
+    .pw-back span { display: block; width: 20px; height: 3px; background: #fff; }
+    .pw-back:hover { transform: scale(1.06); }
+    .pw-back:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+    @media (max-width: 767px) { .pw-back { right: 20px; bottom: 20px; } }
+  </style>
 </head>
 <body>
 
@@ -150,5 +165,6 @@
 </div>
 
 <script src="js/main.js?v=5"></script>
+  <a class="pw-back" href="https://cyimn2.github.io/portfolio-works/" aria-label="목록으로 가기" title="목록으로 가기"><span></span><span></span></a>
 </body>
 </html>
