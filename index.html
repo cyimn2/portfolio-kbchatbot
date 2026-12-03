@@ -10,18 +10,31 @@
 <link rel="stylesheet" href="css/style.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
   <style id="pw-back-style">
-    /* 목록으로 가기 — Figma 2324:37549 (포트폴리오 공통) */
+    /* 목록으로 가기 — Figma 2324:37549 (포트폴리오 공통). 호버 시 ≡ → ← */
     .pw-back {
       position: fixed; right: 50px; bottom: 57px; z-index: 9999;
-      width: 48px; height: 48px; border-radius: 100px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
-      filter: drop-shadow(64px 41px 15px rgba(0,0,0,.01)) drop-shadow(36px 23px 12.5px rgba(0,0,0,.05)) drop-shadow(16px 10px 9.5px rgba(0,0,0,.09)) drop-shadow(4px 3px 5px rgba(0,0,0,.1));
-      transition: transform .25s ease;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #000;
+      box-shadow: 0 4px 12px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.12);
+      transition: box-shadow .3s ease;
     }
-    .pw-back span { display: block; width: 20px; height: 3px; background: #fff; }
-    .pw-back:hover { transform: scale(1.06); }
+    .pw-back span {
+      position: absolute; left: 14px; width: 20px; height: 3px;
+      background: #fff; border-radius: 0;
+      transform-origin: 1.5px 50%;
+      transition: top .3s cubic-bezier(.22,.8,.24,1), width .3s cubic-bezier(.22,.8,.24,1),
+                  transform .3s cubic-bezier(.22,.8,.24,1), opacity .2s ease, border-radius .3s ease;
+    }
+    .pw-back .pw-back__t { top: 17px; }
+    .pw-back .pw-back__b { top: 28px; }
+    .pw-back .pw-back__m { top: 22.5px; opacity: 0; }
+    .pw-back:hover, .pw-back:focus-visible { box-shadow: 0 8px 22px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.14); }
+    .pw-back:hover span, .pw-back:focus-visible span { top: 22.5px; border-radius: 1.5px; }
+    .pw-back:hover .pw-back__t, .pw-back:focus-visible .pw-back__t { width: 11px; transform: rotate(-45deg); }
+    .pw-back:hover .pw-back__b, .pw-back:focus-visible .pw-back__b { width: 11px; transform: rotate(45deg); }
+    .pw-back:hover .pw-back__m, .pw-back:focus-visible .pw-back__m { opacity: 1; }
     .pw-back:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .pw-back, .pw-back span { transition: none; } }
     @media (max-width: 767px) { .pw-back { right: 20px; bottom: 20px; } }
   </style>
 </head>
@@ -165,6 +178,6 @@
 </div>
 
 <script src="js/main.js?v=5"></script>
-  <a class="pw-back" href="https://cyimn2.github.io/portfolio-works/" aria-label="목록으로 가기" title="목록으로 가기"><span></span><span></span></a>
+  <a class="pw-back" href="https://cyimn2.github.io/portfolio-works/" aria-label="목록으로 가기" title="목록으로 가기"><span class="pw-back__t"></span><span class="pw-back__m"></span><span class="pw-back__b"></span></a>
 </body>
 </html>
