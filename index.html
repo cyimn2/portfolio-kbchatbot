@@ -10,33 +10,34 @@
 <link rel="stylesheet" href="css/style.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
   <style id="pw-back-style">
-    /* 목록으로 가기 — Figma 2324:37549 (포트폴리오 공통). 기본 ≡, 호버 시 Figma 화살표 아이콘 */
+    /* 목록으로 가기 — Figma 2324:37549 (포트폴리오 공통)
+       기본 ≡ / 호버 시 ≡ 는 왼쪽으로 빠지고 Figma 화살표(2324:37550)가 오른쪽에서 슬라이딩 */
     .pw-back {
       position: fixed; right: 50px; bottom: 57px; z-index: 9999;
-      width: 48px; height: 48px; border-radius: 50%;
+      width: 48px; height: 48px; border-radius: 100px;
       background: #000;
-      box-shadow: 0 4px 12px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.12);
-      transition: box-shadow .3s ease;
+      overflow: hidden; isolation: isolate;
+      /* Figma Drop shadow 5단 그대로 */
+      filter: drop-shadow(99px 64px 16.5px rgba(0,0,0,0)) drop-shadow(64px 41px 15px rgba(0,0,0,.01))
+              drop-shadow(36px 23px 12.5px rgba(0,0,0,.05)) drop-shadow(16px 10px 9.5px rgba(0,0,0,.09))
+              drop-shadow(4px 3px 5px rgba(0,0,0,.1));
     }
     .pw-back__bar {
       position: absolute; left: 14px; width: 20px; height: 3px; background: #fff;
-      transition: opacity .2s ease, transform .3s cubic-bezier(.22,.8,.24,1);
+      transition: transform .45s cubic-bezier(.65,0,.35,1), opacity .3s ease;
     }
     .pw-back__bar--t { top: 17px; }
-    .pw-back__bar--b { top: 28px; }
+    .pw-back__bar--b { top: 28px; transition-delay: .04s; }
     .pw-back__arrow {
-      position: absolute; left: 12px; top: 12px; width: 24px; height: 24px;
-      background: #f5f5f5;
-      -webkit-mask: url("assets/pw-back-arrow.svg") no-repeat center / 24px 24px;
-              mask: url("assets/pw-back-arrow.svg") no-repeat center / 24px 24px;
-      opacity: 0; transform: translateX(6px);
-      transition: opacity .2s ease, transform .3s cubic-bezier(.22,.8,.24,1);
+      position: absolute; left: 12px; top: 12px; display: block;
+      color: #f5f5f5; shape-rendering: geometricPrecision;
+      transform: translateX(36px);
+      transition: transform .45s cubic-bezier(.22,.8,.24,1) .08s;
     }
-    .pw-back:hover, .pw-back:focus-visible { box-shadow: 0 8px 22px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.14); }
-    .pw-back:hover .pw-back__bar, .pw-back:focus-visible .pw-back__bar { opacity: 0; transform: translateX(-6px); }
-    .pw-back:hover .pw-back__arrow, .pw-back:focus-visible .pw-back__arrow { opacity: 1; transform: none; }
+    .pw-back:hover .pw-back__bar, .pw-back:focus-visible .pw-back__bar { transform: translateX(-36px); opacity: 0; }
+    .pw-back:hover .pw-back__arrow, .pw-back:focus-visible .pw-back__arrow { transform: translateX(0); }
     .pw-back:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .pw-back, .pw-back__bar, .pw-back__arrow { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .pw-back__bar, .pw-back__arrow { transition: none; } }
     @media (max-width: 767px) { .pw-back { right: 20px; bottom: 20px; } }
   </style>
 </head>
@@ -180,6 +181,6 @@
 </div>
 
 <script src="js/main.js?v=5"></script>
-  <a class="pw-back" href="https://cyimn2.github.io/portfolio-works/" aria-label="목록으로 가기" title="목록으로 가기"><span class="pw-back__bar pw-back__bar--t"></span><span class="pw-back__bar pw-back__bar--b"></span><span class="pw-back__arrow"></span></a>
+  <a class="pw-back" href="https://cyimn2.github.io/portfolio-works/" aria-label="목록으로 가기" title="목록으로 가기"><span class="pw-back__bar pw-back__bar--t"></span><span class="pw-back__bar pw-back__bar--b"></span><svg class="pw-back__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21.9853 12.1397H3.51472" stroke="currentColor" stroke-width="3" stroke-linecap="butt"/><path d="M11.1515 4.50297L3.51472 12.1397L11.1515 19.7765" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
 </body>
 </html>
