@@ -1,6 +1,6 @@
 /* =========================================================
    KB국민은행 고객용 챗봇 상담 Agent 구축 — Portfolio detail
-   Design base: 1920 fixed stage (Figma: port_최영일 / node 2118:9527)
+   Design base: 1920 fixed stage (Figma: port_최영일 / node 2315:80742)
    - 1920 모니터에서 1:1, 더 넓은 화면은 가운데 정렬(확대 없음), 1920 미만은 비율 축소
      (우아한형제들 · 롯데호텔 퍼블리싱과 동일한 stage 방식, js/main.js 가 --s 계산)
    - 모션: 우아한형제들 퍼블리싱과 동일한 scroll reveal
@@ -8,7 +8,7 @@
 
 :root {
   --s: 1;
-  --sh: 4640;
+  --sh: 4859;
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --kr: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -43,19 +43,19 @@ figure { margin: 0; }
 .page > * { position: absolute; }
 
 /* ---------- hero ---------- */
-/* Figma: 배경(Free iPhone 17 Pro)과 dim 은 2168×1080, 오른쪽 끝이 폰 이미지와 같은 1920에 맞춰짐(x-248).
+/* Figma 2315:80825 / 80826: 배경(Free iPhone 17 Pro)과 dim 은 1920×1080 (x0).
    1920보다 넓은 화면에서는 창 양끝까지 넓혀(--gut) 가장자리 이음선 없이 채운다 */
 .hero-bg,
-.hero-dim { left: calc(-248px - var(--gut, 0px)); top: 0; width: calc(2168px + 2 * var(--gut, 0px)); height: 1080px; }
+.hero-dim { left: calc(0px - var(--gut, 0px)); top: 0; width: calc(1920px + 2 * var(--gut, 0px)); height: 1080px; }
 .hero-bg { overflow: hidden; }
 .hero-bg img { width: 100%; height: 1080px; object-fit: cover; }
 .hero-dim { background: rgba(81, 72, 52, .6); }
 
-/* Figma: image 1208089658 (2302:35547) — 1713×1380, 오른쪽 끝을 1920에 맞춤(x207, y-140).
-   원본(1920×1551)을 자르지 않고 그대로 축소해 폰이 잘리지 않는다.
-   1920보다 넓은 화면에서는 이 이미지만 창 오른쪽 끝에 붙인다 (--gut = 좌우 여백, js/main.js) */
-.hero-phones { left: calc(207px + var(--gut, 0px)); top: -140px; width: 1713px; height: 1380px; }
-.hero-phones img { width: 1713px; height: 1380px; object-fit: cover; }
+/* Figma: image 1208089658 (2315:80827) — 1517×1380 박스(x403, y-140)에 원본(1920×1551)을 cover 로 채움.
+   → Figma와 같이 오른쪽(1920 끝)·왼쪽 폰이 박스 경계에서 잘린다. 원본 이미지는 자르지 않고 그대로 사용.
+   1920보다 넓은 화면에서는 박스를 창 오른쪽 끝에 붙여 같은 크롭을 유지한다 (--gut = 좌우 여백, js/main.js) */
+.hero-phones { left: calc(403px + var(--gut, 0px)); top: -140px; width: 1517px; height: 1380px; overflow: hidden; }
+.hero-phones img { width: 100%; height: 100%; object-fit: cover; }
 
 .logo { left: 50px; top: 55px; width: 61px; height: 42px; }
 .logo img { width: 61px; height: 42px; }
@@ -132,21 +132,27 @@ figure { margin: 0; }
   left: 114px; top: 2828px; width: 1691px;
   font-size: 24px; font-weight: 500; line-height: 1.5; letter-spacing: -.24px; text-align: center;
 }
-/* Figma 원본 행은 2084px(1920 밖으로 잘림) → 7개가 모두 보이도록 230px 폭 / 30px 간격으로 축소 배치 */
-.row { left: 65px; width: 1790px; display: grid; grid-template-columns: repeat(7, 230px); column-gap: 30px; align-items: start; }
+/* Figma 2315:81085 / 2315:81722 — 디바이스 260px × 7개, 간격 44px, 행 폭 2084px, x-82.5.
+   1920 화면에서 양끝 디바이스가 Figma처럼 화면 밖으로 잘린다(.viewport overflow:hidden).
+   이미지는 잘리지 않은 원본이라 1920보다 넓은 화면에서는 나머지가 자연스럽게 드러난다 */
+.row { left: -82.5px; width: 2084px; display: flex; gap: 44px; align-items: flex-start; }
 .row-1 { top: 3011px; }
-.row-2 { top: 3795px; }
-.shot { display: flex; flex-direction: column; align-items: center; gap: 30px; }
-/* 화면 이미지는 230px(1x)/460px(2x)로 미리 리샘플링 → 브라우저 축소 없이 원본 픽셀 그대로 표시 */
+.row-2 { top: 3879px; }
+.shot { width: 260px; flex: none; display: flex; flex-direction: column; align-items: center; --sw: 3.78px; }
+/* 이미지 = 260px 화면 + 바깥쪽 검정 테두리(stroke outside, --sw). 테두리만큼 음수 마진으로 Figma 프레임 위치에 맞춤 */
 .shot img {
-  width: 230px; height: auto;
+  width: calc(260px + 2 * var(--sw)); height: auto; margin: calc(-1 * var(--sw));
   filter:
-    drop-shadow(5.7px 7.6px 21.7px rgba(0, 0, 0, .1))
-    drop-shadow(22.7px 31.2px 38.8px rgba(0, 0, 0, .09))
-    drop-shadow(51px 71px 53px rgba(0, 0, 0, .05));
+    drop-shadow(5.67px 7.56px 21.75px rgba(0, 0, 0, .1))
+    drop-shadow(22.69px 31.2px 38.76px rgba(0, 0, 0, .09))
+    drop-shadow(51.05px 70.91px 52.95px rgba(0, 0, 0, .05))
+    drop-shadow(90.76px 125.75px 62.4px rgba(0, 0, 0, .01));
 }
-.shot figcaption { font-size: 18px; font-weight: 500; line-height: 1.5; color: var(--gray); text-align: center; white-space: nowrap; }
-.shot figcaption small { display: block; font-size: 14px; line-height: 1.4; }
+.shot--thin { --sw: 2.89px; }               /* 대출관련 발화: Figma stroke 2.89 */
+.shot--flat { --sw: 3.57px; --cap: 28.36px; } /* 접속 웰컴 화면: Figma에 그림자 없음 */
+.row-2 .shot--flat { --sw: 3.78px; }        /* 계좌조회 화면: Figma에 그림자 없음 */
+.shot--flat img { filter: none; }
+.shot figcaption { margin-top: var(--cap, 30px); width: 260px; font-size: 18px; font-weight: 500; line-height: 1.5; color: var(--gray); text-align: center; white-space: nowrap; }
 
 /* =========================================================
    MOTION — 우아한형제들 퍼블리싱과 동일
