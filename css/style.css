@@ -149,9 +149,8 @@ figure { margin: 0; }
     drop-shadow(90.76px 125.75px 62.4px rgba(0, 0, 0, .01));
 }
 .shot--thin { --sw: 2.89px; }               /* 대출관련 발화: Figma stroke 2.89 */
-.shot--flat { --sw: 3.57px; --cap: 28.36px; } /* 접속 웰컴 화면: Figma에 그림자 없음 */
-.row-2 .shot--flat { --sw: 3.78px; }        /* 계좌조회 화면: Figma에 그림자 없음 */
-.shot--flat img { filter: none; }
+.shot--flat { --sw: 3.57px; --cap: 28.36px; } /* 접속 웰컴 화면: Figma stroke 3.57, 캡션 간격 28.36 */
+.row-2 .shot--flat { --sw: 3.78px; }        /* 계좌조회 화면 */
 .shot figcaption { margin-top: var(--cap, 30px); width: 260px; font-size: 18px; font-weight: 500; line-height: 1.5; color: var(--gray); text-align: center; white-space: nowrap; }
 
 /* =========================================================
